@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { Product, PurchaseHistory } from '../types';
-import { mockHistory } from '../data/mockData';
+import { mockHistory, mockProducts } from '../data/mockData';
 
 interface ProductState {
   products: Product[];
@@ -60,14 +60,17 @@ export const useProductStore = create<ProductState>()(
             substitutes: [],
           }));
 
+          // Combine custom catalog (Sensodyne, Amul, Colgate, etc.) with fetched API products
+          const combinedProducts = [...mockProducts];
           fetchedProducts.forEach(p => {
-            const sameCategory = fetchedProducts.filter(other => other.category === p.category && other.id !== p.id);
-            p.substitutes = sameCategory.slice(0, 3).map(other => other.id);
+            if (!combinedProducts.some(existing => existing.id === p.id)) {
+              combinedProducts.push(p);
+            }
           });
 
-          _set({ products: fetchedProducts, isLoading: false });
+          _set({ products: combinedProducts, isLoading: false });
         } catch (err: any) {
-          _set({ error: err.message || 'Error fetching products', isLoading: false });
+          _set({ products: mockProducts, error: err.message || 'Error fetching products', isLoading: false });
         }
       },
 

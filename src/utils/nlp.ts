@@ -81,15 +81,38 @@ function extractBrand(text: string): string | undefined {
 
 function matchProduct(text: string): string | undefined {
   const products = useProductStore.getState().products;
-  const sortedProducts = [...products].sort((a, b) => b.name.length - a.name.length);
-  for (const p of sortedProducts) {
-    if (text.includes(p.name.toLowerCase())) return p.id;
-  }
-  for (const p of sortedProducts) {
-    for (const tag of p.tags) {
-      if (text.includes(tag.toLowerCase())) return p.id;
+  if (!products || products.length === 0) return undefined;
+
+  const t = text.toLowerCase();
+
+  // 1. Check brand match (e.g. "sensodyne", "colgate", "amul", "dettol", "dove")
+  for (const p of products) {
+    if (p.brand && t.includes(p.brand.toLowerCase())) {
+      return p.id;
     }
   }
+
+  // 2. Full name containment check (e.g. "rapid relief toothpaste" or "almond milk")
+  for (const p of products) {
+    const pName = p.name.toLowerCase();
+    if (t.includes(pName) || pName.includes(t)) return p.id;
+  }
+
+  // 3. Token keyword check (e.g. "toothpaste" -> "Rapid Relief Toothpaste", "milk" -> "Almond Milk")
+  const stopWords = new Set(['add', 'put', 'buy', 'need', 'want', 'get', 'find', 'search', 'show', 'bottle', 'packet', 'piece', 'kg', 'litre']);
+  const words = t.split(/\s+/).filter(w => w.length >= 3 && !stopWords.has(w));
+
+  for (const word of words) {
+    for (const p of products) {
+      const pName = p.name.toLowerCase();
+      const pBrand = (p.brand || '').toLowerCase();
+      const tags = (p.tags || []).map(tag => tag.toLowerCase());
+      if (pName.includes(word) || pBrand.includes(word) || tags.some(tag => tag.includes(word))) {
+        return p.id;
+      }
+    }
+  }
+
   return undefined;
 }
 
@@ -118,7 +141,24 @@ export function parseIntent(text: string): NLPResult {
   const budgetAmount = extractBudget(normalized);
   if (budgetAmount !== undefined) result.budgetAmount = budgetAmount;
 
-  if (budgetAmount !== undefined || (normalized.includes('budget') && normalized.includes('set'))) {
+  // --- Optimization detection ---
+  if (/\b(optimize|optimise|save money|save me money|cheaper|cheaper options|cheaper alternatives|make cheaper)\b/i.test(normalized)) {
+    result.intent = 'OPTIMIZE_CART';
+  }
+  // --- Generic Recipe / Dish detection ---
+  const recipeQueryMatch = normalized.match(/(?:recipe|ingredients)\s+(?:for|of)\s+(.+)/i) ||
+                           normalized.match(/(?:i want to|how to|can you)?\s*(?:cook|make|build|bake|prepare)\s+(?:a|an|some)?\s*(.+)/i);
+
+  if (recipeQueryMatch && recipeQueryMatch[1]) {
+    const dish = recipeQueryMatch[1].trim();
+    // Exclude basic commands like "a list" or "to cart"
+    if (!/\b(list|cart|item|budget|search|find)\b/i.test(dish)) {
+      result.intent = 'COOK_RECIPE';
+      result.recipeName = dish;
+    }
+  }
+  // --- Existing intent matching ---
+  else if (budgetAmount !== undefined || (normalized.includes('budget') && normalized.includes('set'))) {
     result.intent = 'SET_BUDGET';
   } else if (/\b(alternative|alternatives|substitute|substitutes|instead of|replacement|replace)\b/.test(normalized)) {
     result.intent = 'GET_SUBSTITUTES';
