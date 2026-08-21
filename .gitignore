@@ -22,6 +22,5 @@ Thumbs.db
 
 # build artifacts & caches
 *.tsbuildinfo
-tsconfig.node.json
 vite.config.d.ts
 vite.config.js
