@@ -58,9 +58,9 @@ export default function Home() {
 
       <div className="flex flex-col items-center justify-center mb-10 relative w-full mt-6 min-h-[40vh]">
         <h2 className="text-4xl font-extrabold tracking-tight mb-2 text-center drop-shadow-sm text-gradient pb-1">{greeting}</h2>
-        <p className="text-neutral-500 text-sm font-medium mb-8 text-center max-w-sm">Tap to speak, or type a command</p>
+        <p className="text-neutral-500 text-sm font-medium mb-12 text-center max-w-sm">Tap to speak, or type a command</p>
 
-        <div className="relative group transition-transform duration-500 hover:scale-110">
+        <div className="relative group transition-transform duration-500 hover:scale-110 my-6">
           {voice.isListening && (
             <>
               <div className="absolute inset-0 -m-6 rounded-full border border-primary-400/30 animate-[spin_4s_linear_infinite]" />
@@ -89,7 +89,7 @@ export default function Home() {
           </button>
         </div>
 
-        <div className="mt-8 h-12 flex items-center justify-center px-6 text-center w-full max-w-md">
+        <div className="mt-12 h-12 flex items-center justify-center px-6 text-center w-full max-w-md">
           {voice.voiceState === 'listening' || voice.voiceState === 'processing' ? (
             <p className="text-xl font-medium text-primary-900 drop-shadow-sm transition-all duration-300">
               {displayedTranscript ? `"${displayedTranscript}"` : "Listening..."}
