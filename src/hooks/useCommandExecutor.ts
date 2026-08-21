@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { NLPResult, Product } from '../types';
 import { useCartStore } from '../store/useCartStore';
 import { useProductStore } from '../store/useProductStore';
+import { resolveIngredientsForDish } from '../utils/recipeResolver';
 import { useNavigate } from 'react-router-dom';
 
 export type ToastType = 'success' | 'error' | 'info' | 'substitutes';
@@ -137,6 +138,46 @@ export function useCommandExecutor() {
         }
         setBudget(result.budgetAmount);
         addToast({ message: `Budget set to ₹${result.budgetAmount}`, type: 'success' });
+        break;
+      }
+
+      case 'OPTIMIZE_CART': {
+        const optimizeCart = useCartStore.getState().optimizeCart;
+        const { swaps, totalSaved } = optimizeCart();
+        if (swaps.length === 0) {
+          addToast({ message: 'Your cart is already optimized at the best prices.', type: 'info' });
+        } else {
+          const swapList = swaps.map(s => `${s.from} → ${s.to}`).join(', ');
+          addToast({ message: `Cart optimized! Swapped: ${swapList}. You save ₹${totalSaved.toFixed(0)}.`, type: 'success' });
+          navigate('/list');
+        }
+        break;
+      }
+
+      case 'COOK_RECIPE': {
+        const dishName = result.recipeName || 'Pancakes';
+        const resolvedIngredients = resolveIngredientsForDish(dishName, products);
+
+        if (resolvedIngredients.length === 0) {
+          addToast({ message: `Could not load ingredients for ${dishName}.`, type: 'error' });
+          return;
+        }
+
+        const addedNames: string[] = [];
+        for (const ing of resolvedIngredients) {
+          addItem(ing.product, ing.quantity);
+          addedNames.push(ing.product.name);
+        }
+
+        // Capitalize dish name for display
+        const formattedDish = dishName.charAt(0).toUpperCase() + dishName.slice(1);
+        addToast({
+          message: `Recipe for ${formattedDish}: Added ${addedNames.join(', ')} to your list.`,
+          type: 'success',
+        });
+
+        // Navigate to the list page so user sees the newly added ingredients right away!
+        navigate('/list');
         break;
       }
 
