@@ -36,7 +36,7 @@ export interface PurchaseHistory {
   averageQuantity: number;
 }
 
-export type Intent = 'ADD_ITEM' | 'REMOVE_ITEM' | 'UPDATE_QUANTITY' | 'SEARCH_PRODUCT' | 'FILTER_PRODUCTS' | 'SHOW_LIST' | 'CLEAR_LIST' | 'MARK_COMPLETE' | 'GET_RECOMMENDATIONS' | 'GET_SUBSTITUTES' | 'SET_BUDGET' | 'UNKNOWN';
+export type Intent = 'ADD_ITEM' | 'REMOVE_ITEM' | 'UPDATE_QUANTITY' | 'SEARCH_PRODUCT' | 'FILTER_PRODUCTS' | 'SHOW_LIST' | 'CLEAR_LIST' | 'MARK_COMPLETE' | 'GET_RECOMMENDATIONS' | 'GET_SUBSTITUTES' | 'SET_BUDGET' | 'OPTIMIZE_CART' | 'COOK_RECIPE' | 'UNKNOWN';
 
 export interface NLPResult {
   intent: Intent;
@@ -48,5 +48,6 @@ export interface NLPResult {
   priceMin?: number;
   priceMax?: number;
   budgetAmount?: number;
+  recipeName?: string;
   rawText: string;
 }
