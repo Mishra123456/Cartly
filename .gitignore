@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# editor
+.vscode/
+*.swp
+*.swo
+
+# env
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+
+# build artifacts & caches
+*.tsbuildinfo
+tsconfig.node.json
+vite.config.d.ts
+vite.config.js
