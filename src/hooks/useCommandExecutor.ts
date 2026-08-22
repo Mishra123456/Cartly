@@ -51,6 +51,48 @@ export function useCommandExecutor() {
 
     switch (result.intent) {
       case 'ADD_ITEM': {
+        // Multi-item handling (e.g. "10 kilo seb 10 kilo angur" or "2 milk and 1 bread")
+        if (result.items && result.items.length > 0) {
+          const itemsToAdd: Array<{ product: Product; qty: number; unitStr: string }> = [];
+          let additionalCost = 0;
+
+          for (const item of result.items) {
+            const p = products.find(prod => prod.id === item.product);
+            if (p) {
+              const qty = item.quantity || 1;
+              itemsToAdd.push({ product: p, qty, unitStr: `${qty} ${item.unit || p.unit}${qty > 1 ? 's' : ''} ${p.name}` });
+              additionalCost += p.price * qty;
+            }
+          }
+
+          if (itemsToAdd.length === 0) {
+            addToast({ message: `I couldn't find matching products. Try saying the names clearly.`, type: 'error' });
+            return;
+          }
+
+          if (budget !== null) {
+            const currentTotal = cartItems.reduce((sum, item) => sum + (products.find(p => p.id === item.productId)?.price || 0) * item.quantity, 0);
+            const newTotal = currentTotal + additionalCost;
+            if (newTotal > budget) {
+              const over = newTotal - budget;
+              addToast({ message: `Warning: Adding these items puts you ₹${over} over your budget of ₹${budget}.`, type: 'error' });
+              return;
+            }
+          }
+
+          itemsToAdd.forEach(({ product: p, qty }) => {
+            addItem(p, qty);
+          });
+
+          const summaryList = itemsToAdd.map(i => i.unitStr).join(' & ');
+          addToast({
+            message: `Added ${summaryList}`,
+            type: 'success',
+          });
+          break;
+        }
+
+        // Single item fallback
         if (!product) {
           addToast({ message: `I couldn't find that product. Try saying the product name clearly.`, type: 'error' });
           return;
@@ -76,6 +118,14 @@ export function useCommandExecutor() {
       }
 
       case 'REMOVE_ITEM': {
+        if (result.items && result.items.length > 1) {
+          result.items.forEach(item => {
+            removeItem(item.product);
+          });
+          addToast({ message: `Removed ${result.items.map(i => i.name).join(' & ')} from your list`, type: 'success' });
+          break;
+        }
+
         if (!product) {
           addToast({ message: `I couldn't identify what to remove. Try being more specific.`, type: 'error' });
           return;

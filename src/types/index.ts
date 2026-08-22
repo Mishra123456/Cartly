@@ -38,6 +38,13 @@ export interface PurchaseHistory {
 
 export type Intent = 'ADD_ITEM' | 'REMOVE_ITEM' | 'UPDATE_QUANTITY' | 'SEARCH_PRODUCT' | 'FILTER_PRODUCTS' | 'SHOW_LIST' | 'CLEAR_LIST' | 'MARK_COMPLETE' | 'GET_RECOMMENDATIONS' | 'GET_SUBSTITUTES' | 'SET_BUDGET' | 'OPTIMIZE_CART' | 'COOK_RECIPE' | 'UNKNOWN';
 
+export interface NLPItem {
+  product: string;
+  quantity?: number;
+  unit?: string;
+  name?: string;
+}
+
 export interface NLPResult {
   intent: Intent;
   product?: string;
@@ -49,5 +56,6 @@ export interface NLPResult {
   priceMax?: number;
   budgetAmount?: number;
   recipeName?: string;
+  items?: NLPItem[];
   rawText: string;
 }

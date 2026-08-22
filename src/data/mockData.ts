@@ -113,6 +113,41 @@ export const mockProducts: Product[] = [
     seasonal: false, available: true, substitutes: []
   },
   {
+    id: 'p29', name: 'Fresh Green Grapes', brand: 'Fresh Farm', category: 'Produce',
+    price: 90, unit: 'kg', size: '1 kg',
+    image: 'https://images.unsplash.com/photo-1596363505729-c190a9ce46ce?w=400&h=400&fit=crop',
+    tags: ['grape', 'grapes', 'angur', 'angoor', 'fruit', 'fresh'],
+    seasonal: false, available: true, substitutes: ['p30']
+  },
+  {
+    id: 'p30', name: 'Black Seedless Grapes', brand: 'Fresh Farm', category: 'Produce',
+    price: 110, unit: 'kg', size: '1 kg',
+    image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=400&h=400&fit=crop',
+    tags: ['grape', 'grapes', 'angur', 'angoor', 'black grapes', 'fruit'],
+    seasonal: false, available: true, substitutes: ['p29']
+  },
+  {
+    id: 'p31', name: 'Fresh Potatoes', brand: 'Local Farm', category: 'Produce',
+    price: 28, unit: 'kg', size: '1 kg',
+    image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=400&fit=crop',
+    tags: ['potato', 'potatoes', 'aloo', 'alu', 'vegetable'],
+    seasonal: false, available: true, substitutes: []
+  },
+  {
+    id: 'p32', name: 'Fresh Ginger', brand: 'Fresh Farm', category: 'Produce',
+    price: 45, unit: 'packet', size: '250g',
+    image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&h=400&fit=crop',
+    tags: ['ginger', 'adrak', 'vegetable'],
+    seasonal: false, available: true, substitutes: []
+  },
+  {
+    id: 'p33', name: 'Fresh Garlic', brand: 'Fresh Farm', category: 'Produce',
+    price: 50, unit: 'packet', size: '250g',
+    image: 'https://images.unsplash.com/photo-1615477041757-550a316086f6?w=400&h=400&fit=crop',
+    tags: ['garlic', 'lahsun', 'lasan', 'vegetable'],
+    seasonal: false, available: true, substitutes: []
+  },
+  {
     id: 'p26', name: 'Spinach', brand: 'Fresh Farm', category: 'Produce',
     price: 25, unit: 'bunch', size: '250g',
     image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&h=400&fit=crop',
