@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useVoiceRecognition } from '../hooks/useVoiceRecognition';
 import { useCommandExecutor } from '../hooks/useCommandExecutor';
 import { useAudioAnalyser } from '../hooks/useAudioAnalyser';
@@ -14,6 +14,7 @@ export default function Home() {
   const voice = useVoiceRecognition();
   const { execute, toasts, dismissToast } = useCommandExecutor();
   const { getRecommendations } = useProductStore();
+  const isLoading = useProductStore(s => s.isLoading);
   const language = useProductStore(s => s.language);
   const navigate = useNavigate();
   const [textInput, setTextInput] = useState('');
@@ -66,7 +67,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="flex flex-col items-center w-full animate-fade-in pb-12">
+    <div className="flex flex-col items-center w-full animate-fade-in pb-28">
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
 
       {/* Hero Central Voice Center */}
@@ -254,38 +255,55 @@ export default function Home() {
       </div>
 
       {/* For You / Recommended Products Section */}
-      {recommendations.length > 0 && (
-        <section className="w-full mt-4 glass-panel-elevated rounded-3xl p-6 md:p-7 shadow-glass border border-white/80 animate-slide-up">
-          <div className="flex justify-between items-center mb-6">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 to-primary-500 text-white flex items-center justify-center shadow-sm">
-                <Sparkles size={18} strokeWidth={2.5} />
-              </div>
-              <div>
-                <h2 className="text-lg md:text-xl font-display font-bold text-neutral-900 tracking-tight leading-tight">
-                  Recommended For You
-                </h2>
-                <p className="text-xs font-medium text-neutral-500">
-                  AI suggestions based on your taste and frequent items
-                </p>
-              </div>
+      <section className="w-full mt-4 glass-panel-elevated rounded-3xl p-6 md:p-7 shadow-glass border border-white/80 animate-slide-up">
+        <div className="flex justify-between items-center mb-6">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 to-primary-500 text-white flex items-center justify-center shadow-sm">
+              <Sparkles size={18} strokeWidth={2.5} />
             </div>
-            <button
-              onClick={() => navigate('/discover')}
-              className="text-xs font-bold text-primary-700 hover:text-primary-900 transition-colors flex items-center gap-1 uppercase tracking-wider px-3 py-1.5 rounded-xl hover:bg-primary-50 active:scale-95"
-            >
-              <span>Explore All</span>
-              <ArrowRight size={14} />
-            </button>
+            <div>
+              <h2 className="text-lg md:text-xl font-display font-bold text-neutral-900 tracking-tight leading-tight">
+                Recommended For You
+              </h2>
+              <p className="text-xs font-medium text-neutral-500">
+                AI suggestions based on your taste and frequent items
+              </p>
+            </div>
           </div>
+          <button
+            onClick={() => navigate('/discover')}
+            className="text-xs font-bold text-primary-700 hover:text-primary-900 transition-colors flex items-center gap-1 uppercase tracking-wider px-3 py-1.5 rounded-xl hover:bg-primary-50 active:scale-95"
+          >
+            <span>Explore All</span>
+            <ArrowRight size={14} />
+          </button>
+        </div>
 
+        {isLoading || recommendations.length === 0 ? (
+          /* Skeleton Loading Placeholders */
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {[1, 2, 3, 4].map(i => (
+              <div key={i} className="rounded-2xl overflow-hidden glass-panel border border-white/60 animate-pulse">
+                <div className="w-full h-36 bg-gradient-to-br from-neutral-200/80 to-neutral-100/80" />
+                <div className="p-3 space-y-2">
+                  <div className="h-3 bg-neutral-200/80 rounded-full w-3/4" />
+                  <div className="h-2.5 bg-neutral-200/60 rounded-full w-1/2" />
+                  <div className="flex justify-between items-center pt-1">
+                    <div className="h-4 bg-neutral-200/80 rounded-full w-16" />
+                    <div className="h-7 w-7 bg-neutral-200/80 rounded-lg" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {recommendations.map(({ product, reason }) => (
               <ProductCard key={product.id} product={product} reason={reason} />
             ))}
           </div>
-        </section>
-      )}
+        )}
+      </section>
     </div>
   );
 }
