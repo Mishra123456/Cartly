@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useVoiceRecognition } from '../hooks/useVoiceRecognition';
 import { useCommandExecutor } from '../hooks/useCommandExecutor';
 import { useAudioAnalyser } from '../hooks/useAudioAnalyser';
