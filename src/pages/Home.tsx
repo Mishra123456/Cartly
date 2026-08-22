@@ -7,7 +7,7 @@ import ProductCard from '../components/ProductCard';
 import AudioVisualizer from '../components/AudioVisualizer';
 import ToastStack from '../components/ToastStack';
 import { useNavigate } from 'react-router-dom';
-import { Mic, MicOff, Sparkles, ArrowRight, Zap, ShieldCheck, ShoppingBag, RefreshCw, Volume2, PackagePlus, Coffee, Wallet, Search } from 'lucide-react';
+import { Mic, MicOff, Sparkles, ArrowRight, Zap, ShieldCheck, ShoppingBag, PackagePlus, Coffee, Wallet, Search } from 'lucide-react';
 import { clsx } from 'clsx';
 
 export default function Home() {

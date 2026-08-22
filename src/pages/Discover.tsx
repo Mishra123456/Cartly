@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react';
 import { useProductStore } from '../store/useProductStore';
 import ProductCard from '../components/ProductCard';
-import { Search, X, Filter, Sparkles, Tag, SlidersHorizontal } from 'lucide-react';
-import { categoryEmoji } from '../data/mockData';
+import { Search, X, Sparkles, Tag, SlidersHorizontal } from 'lucide-react';
+
 import { clsx } from 'clsx';
 
 export default function Discover() {

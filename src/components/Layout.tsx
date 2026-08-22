@@ -1,6 +1,6 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import BottomNav from './BottomNav';
-import { ShoppingBag, Search, Sparkles, ChevronDown } from 'lucide-react';
+import { ShoppingBag, Search, ChevronDown } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { useProductStore } from '../store/useProductStore';
 
