@@ -110,7 +110,7 @@ export default function Layout() {
       </header>
 
       {/* Main Page Area */}
-      <main className="pt-24 pb-32 px-4 md:px-6 w-full max-w-4xl mx-auto relative z-10 min-h-screen flex flex-col">
+      <main className="pt-24 pb-40 px-4 md:px-6 w-full max-w-4xl mx-auto relative z-10 min-h-screen flex flex-col">
         <Outlet />
       </main>
 
