@@ -7,14 +7,13 @@ import ProductCard from '../components/ProductCard';
 import AudioVisualizer from '../components/AudioVisualizer';
 import ToastStack from '../components/ToastStack';
 import { useNavigate } from 'react-router-dom';
-import { Mic, MicOff, Sparkles, ArrowRight, Zap, ShoppingBag, PackagePlus, Coffee, Wallet, Search } from 'lucide-react';
+import { Mic, MicOff, Sparkles, ArrowRight, Zap, ShieldCheck, ShoppingBag, PackagePlus, Coffee, Wallet, Search } from 'lucide-react';
 import { clsx } from 'clsx';
 
 export default function Home() {
   const voice = useVoiceRecognition();
   const { execute, toasts, dismissToast } = useCommandExecutor();
   const { getRecommendations } = useProductStore();
-  const isLoading = useProductStore(s => s.isLoading);
   const language = useProductStore(s => s.language);
   const navigate = useNavigate();
   const [textInput, setTextInput] = useState('');
@@ -67,11 +66,11 @@ export default function Home() {
   ];
 
   return (
-    <div className="flex flex-col items-center w-full animate-fade-in">
+    <div className="flex flex-col items-center w-full animate-fade-in pb-32">
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
 
       {/* Hero Central Voice Center */}
-      <div className="flex flex-col items-center justify-center w-full pt-4 pb-4 relative">
+      <div className="flex flex-col items-center justify-center w-full pt-4 pb-8 relative">
         
         {/* Subtitle Badge */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-primary-500/10 via-indigo-500/10 to-cyan-500/10 border border-primary-500/20 text-xs font-bold text-primary-700 mb-4 shadow-sm backdrop-blur-md">
@@ -83,20 +82,20 @@ export default function Home() {
         <h1 className="text-4xl md:text-5xl font-display font-extrabold tracking-tight mb-2 text-center text-neutral-900">
           {greeting}, <span className="text-gradient">Shopper</span>
         </h1>
-        <p className="text-neutral-500 text-sm md:text-base font-medium mb-6 text-center max-w-md leading-relaxed">
+        <p className="text-neutral-500 text-sm md:text-base font-medium mb-8 text-center max-w-md leading-relaxed">
           Speak naturally in English or Hindi, or type your shopping intent below.
         </p>
 
         {/* Ambient Pulsing Orb & Audio Visualizer */}
         <div className={clsx(
           "relative flex items-center justify-center transition-all duration-500 ease-in-out",
-          voice.isListening ? "my-6 h-48 w-48" : "my-2 h-24 w-24"
+          voice.isListening ? "my-8 h-56 w-56" : "my-4 h-28 w-28"
         )}>
           {/* Orbital Wave Rings */}
           {voice.isListening && (
             <>
-              <div className="absolute w-48 h-48 rounded-full border border-primary-400/30 animate-[spin_6s_linear_infinite]" />
-              <div className="absolute w-56 h-56 rounded-full border border-cyan-400/20 animate-[spin_10s_linear_infinite_reverse]" />
+              <div className="absolute w-56 h-56 rounded-full border border-primary-400/30 animate-[spin_6s_linear_infinite]" />
+              <div className="absolute w-64 h-64 rounded-full border border-cyan-400/20 animate-[spin_10s_linear_infinite_reverse]" />
               <AudioVisualizer levels={audioLevels} />
             </>
           )}
@@ -106,8 +105,8 @@ export default function Home() {
             className={clsx(
               "absolute rounded-full blur-2xl transition-all duration-700 pointer-events-none",
               voice.isListening
-                ? "w-40 h-40 bg-gradient-to-tr from-primary-500/40 via-cyan-500/30 to-rose-500/30 animate-orb-listening"
-                : "w-32 h-32 bg-gradient-to-tr from-primary-500/20 via-indigo-500/15 to-cyan-500/20 animate-orb-pulse"
+                ? "w-48 h-48 bg-gradient-to-tr from-primary-500/40 via-cyan-500/30 to-rose-500/30 animate-orb-listening"
+                : "w-40 h-40 bg-gradient-to-tr from-primary-500/20 via-indigo-500/15 to-cyan-500/20 animate-orb-pulse"
             )}
           />
 
@@ -115,7 +114,7 @@ export default function Home() {
           <button
             onClick={() => voice.isListening ? voice.stopListening() : voice.startListening(language)}
             className={clsx(
-              "relative z-10 w-24 h-24 rounded-full flex items-center justify-center transition-all duration-500 ease-out active:scale-95 group",
+              "relative z-10 w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500 ease-out active:scale-95 group",
               voice.isListening
                 ? "bg-gradient-to-tr from-indigo-600 via-primary-600 to-rose-500 text-white shadow-orb-listening ring-4 ring-white/80"
                 : "bg-gradient-to-tr from-neutral-900 via-slate-900 to-neutral-800 text-white shadow-orb hover:scale-105 hover:shadow-glass-hover ring-4 ring-white/60"
@@ -123,22 +122,24 @@ export default function Home() {
             aria-label={voice.isListening ? "Stop listening" : "Start voice assistant"}
           >
             {!voice.supported ? (
-              <MicOff size={32} strokeWidth={1.8} />
+              <MicOff size={36} strokeWidth={1.8} />
             ) : (
-              <Mic
-                size={34}
-                strokeWidth={voice.isListening ? 2.5 : 2}
-                className={clsx(
-                  "transition-transform duration-300",
-                  voice.isListening ? "animate-pulse scale-110 text-white" : "group-hover:scale-110 text-white"
-                )}
-              />
+              <div className="flex flex-col items-center">
+                <Mic
+                  size={38}
+                  strokeWidth={voice.isListening ? 2.5 : 2}
+                  className={clsx(
+                    "transition-transform duration-300",
+                    voice.isListening ? "animate-pulse scale-110 text-white" : "group-hover:scale-110 text-white"
+                  )}
+                />
+              </div>
             )}
           </button>
         </div>
 
         {/* Live Speech Feedback & Transcript */}
-        <div className="min-h-[48px] flex items-center justify-center px-4 text-center w-full max-w-lg mt-2">
+        <div className="min-h-[56px] flex items-center justify-center px-4 text-center w-full max-w-lg mt-4">
           {voice.voiceState === 'listening' || voice.voiceState === 'processing' ? (
             <div className="glass-panel-elevated px-5 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-sm border border-primary-200/60 animate-fade-in">
               <span className="w-2.5 h-2.5 rounded-full bg-primary-500 animate-ping" />
@@ -162,15 +163,39 @@ export default function Home() {
           )}
         </div>
 
+        {/* Quick Suggestion Command Chips */}
+        <div className="mt-4 w-full max-w-xl">
+          <p className="text-[11px] font-bold text-neutral-600 uppercase tracking-wider mb-2.5 text-center">
+            Try saying or clicking:
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2 px-2">
+            {quickPrompts.map((chip, idx) => {
+              const Icon = chip.icon;
+              return (
+                <button
+                  key={idx}
+                  onClick={() => handleChipClick(chip.cmd)}
+                  className="chip-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-neutral-700 hover:text-primary-700 flex items-center gap-2 active:scale-95 transition-all"
+                >
+                  <span className={`w-5 h-5 rounded-md flex items-center justify-center ${chip.color}`}>
+                    <Icon size={12} strokeWidth={2.5} />
+                  </span>
+                  <span>{chip.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Manual Command Input Box */}
-        <form onSubmit={handleSubmit} className="mt-3 relative w-full max-w-md">
+        <form onSubmit={handleSubmit} className="mt-6 relative w-full max-w-md">
           <div className="relative flex items-center">
             <input
               type="text"
               placeholder="Or type a command, e.g. 'Add 2 doodh'..."
               value={textInput}
               onChange={(e) => setTextInput(e.target.value)}
-              className="w-full glass-panel-elevated rounded-2xl py-3 pl-5 pr-14 text-sm font-medium text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/40 shadow-sm transition-all border border-slate-200/90"
+              className="w-full glass-panel-elevated rounded-2xl py-3.5 pl-5 pr-14 text-sm font-medium text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/40 shadow-sm transition-all border border-slate-200/90"
             />
             <button
               type="submit"
@@ -183,82 +208,84 @@ export default function Home() {
           </div>
         </form>
 
-        {/* Quick Suggestion Command Chips */}
-        <div className="mt-3 w-full max-w-xl">
-          <p className="text-[11px] font-bold text-neutral-600 uppercase tracking-wider mb-2 text-center">
-            Try saying or clicking:
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-1.5 px-2">
-            {quickPrompts.map((chip, idx) => {
-              const Icon = chip.icon;
-              return (
-                <button
-                  key={idx}
-                  onClick={() => handleChipClick(chip.cmd)}
-                  className="chip-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-neutral-700 hover:text-primary-700 flex items-center gap-1.5 active:scale-95 transition-all"
-                >
-                  <span className={`w-5 h-5 rounded-md flex items-center justify-center ${chip.color}`}>
-                    <Icon size={12} strokeWidth={2.5} />
-                  </span>
-                  <span>{chip.label}</span>
-                </button>
-              );
-            })}
+        {/* AI Highlights Row */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-2xl mt-8">
+          <div className="glass-panel p-3 rounded-2xl flex items-center gap-2.5 border border-white/60">
+            <div className="w-8 h-8 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center flex-shrink-0">
+              <Mic size={16} strokeWidth={2.5} />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold text-neutral-900 leading-tight">Bilingual Voice</p>
+              <p className="text-[10px] text-neutral-600">English & Hindi</p>
+            </div>
+          </div>
+
+          <div className="glass-panel p-3 rounded-2xl flex items-center gap-2.5 border border-white/60">
+            <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
+              <Zap size={16} strokeWidth={2.5} />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold text-neutral-900 leading-tight">1-Tap Optimize</p>
+              <p className="text-[10px] text-neutral-600">Save money</p>
+            </div>
+          </div>
+
+          <div className="glass-panel p-3 rounded-2xl flex items-center gap-2.5 border border-white/60">
+            <div className="w-8 h-8 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center flex-shrink-0">
+              <Sparkles size={16} strokeWidth={2.5} />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold text-neutral-900 leading-tight">Smart Recipes</p>
+              <p className="text-[10px] text-neutral-600">Auto ingredients</p>
+            </div>
+          </div>
+
+          <div className="glass-panel p-3 rounded-2xl flex items-center gap-2.5 border border-white/60">
+            <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0">
+              <ShieldCheck size={16} strokeWidth={2.5} />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold text-neutral-900 leading-tight">Budget Guard</p>
+              <p className="text-[10px] text-neutral-600">Real-time alerts</p>
+            </div>
           </div>
         </div>
 
       </div>
 
       {/* For You / Recommended Products Section */}
-      <section className="w-full mt-4 glass-panel-elevated rounded-3xl p-5 md:p-6 shadow-glass border border-white/80 animate-slide-up">
-        <div className="flex justify-between items-center mb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 to-primary-500 text-white flex items-center justify-center shadow-sm">
-              <Sparkles size={18} strokeWidth={2.5} />
-            </div>
-            <div>
-              <h2 className="text-lg md:text-xl font-display font-bold text-neutral-900 tracking-tight leading-tight">
-                Recommended For You
-              </h2>
-              <p className="text-xs font-medium text-neutral-500">
-                AI suggestions based on your taste
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={() => navigate('/discover')}
-            className="text-xs font-bold text-primary-700 hover:text-primary-900 transition-colors flex items-center gap-1 uppercase tracking-wider px-3 py-1.5 rounded-xl hover:bg-primary-50 active:scale-95"
-          >
-            <span>Explore All</span>
-            <ArrowRight size={14} />
-          </button>
-        </div>
-
-        {isLoading && recommendations.length === 0 ? (
-          /* Skeleton Loading Placeholders */
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            {[1, 2, 3, 4].map(i => (
-              <div key={i} className="rounded-2xl overflow-hidden glass-panel border border-white/60 animate-pulse">
-                <div className="w-full h-36 bg-gradient-to-br from-neutral-200/80 to-neutral-100/80" />
-                <div className="p-3 space-y-2">
-                  <div className="h-3 bg-neutral-200/80 rounded-full w-3/4" />
-                  <div className="h-2.5 bg-neutral-200/60 rounded-full w-1/2" />
-                  <div className="flex justify-between items-center pt-1">
-                    <div className="h-4 bg-neutral-200/80 rounded-full w-16" />
-                    <div className="h-7 w-7 bg-neutral-200/80 rounded-lg" />
-                  </div>
-                </div>
+      {recommendations.length > 0 && (
+        <section className="w-full mt-4 glass-panel-elevated rounded-3xl p-6 md:p-7 shadow-glass border border-white/80 animate-slide-up">
+          <div className="flex justify-between items-center mb-6">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 to-primary-500 text-white flex items-center justify-center shadow-sm">
+                <Sparkles size={18} strokeWidth={2.5} />
               </div>
-            ))}
+              <div>
+                <h2 className="text-lg md:text-xl font-display font-bold text-neutral-900 tracking-tight leading-tight">
+                  Recommended For You
+                </h2>
+                <p className="text-xs font-medium text-neutral-500">
+                  AI suggestions based on your taste and frequent items
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => navigate('/discover')}
+              className="text-xs font-bold text-primary-700 hover:text-primary-900 transition-colors flex items-center gap-1 uppercase tracking-wider px-3 py-1.5 rounded-xl hover:bg-primary-50 active:scale-95"
+            >
+              <span>Explore All</span>
+              <ArrowRight size={14} />
+            </button>
           </div>
-        ) : (
+
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {recommendations.map(({ product, reason }) => (
               <ProductCard key={product.id} product={product} reason={reason} />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      )}
     </div>
   );
 }
